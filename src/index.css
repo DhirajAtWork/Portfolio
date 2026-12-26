@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #070708;
+  --bg-surface: #0a090b;
+  --text-main: #ece7e1;
+  --text-muted: #8a827c;
+  --text-body: #d4d4d8;
+  --text-sub: #a1a1aa;
+}
+
+[data-theme="light"] {
+  --bg-page: #f5f1ea;
+  --bg-surface: #ebe5dc;
+  --text-main: #121013;
+  --text-muted: #57504b;
+  --text-body: #2c282b;
+  --text-sub: #524c50;
+}
+
+@theme {
+  --color-obsidian: var(--bg-page);
+  --color-crimson: #4d0613;
+  --color-crimson-dark: #2c020a;
+  --color-bone: var(--text-main);
+  --color-ash: var(--text-muted);
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  ::selection {
+    background-color: #4d0613;
+    color: #ece7e1;
+  }
+}
+
+/* Light-mode adjustments for neutral zinc/surface utilities */
+[data-theme="light"] .text-zinc-300,
+[data-theme="light"] .text-zinc-200 {
+  color: var(--text-body);
+}
+
+[data-theme="light"] .text-zinc-400,
+[data-theme="light"] .text-zinc-500 {
+  color: var(--text-sub);
+}
+
+[data-theme="light"] .bg-\[\#0a090b\],
+[data-theme="light"] .bg-\[\#0a090b\]\/80,
+[data-theme="light"] .bg-\[\#0b0a0c\] {
+  background-color: var(--bg-surface);
+}
+
+[data-theme="light"] .bg-crimson,
+[data-theme="light"] .bg-crimson-dark\/60 {
+  color: #f5f1ea;
+}
